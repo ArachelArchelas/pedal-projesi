@@ -7,27 +7,44 @@
    - Mavi / turuncu ailesi kullanılır (kırmızı-yeşil çifti kullanılmaz).
    - Metin kontrastları WCAG AA (en az 4.5:1) üzerindedir. */
 
+/* ==========================================================
+   MÜŞTERİ STİL REHBERİ · 5 renk + 2 yazı tipi
+   Marka renkleri ve yazı tipleri yalnızca bu bloktan değişir.
+   ========================================================== */
 :root {
-  --ink: #14213D;
-  --muted: #3E4C63;
+  /* --- 5 RENKLİK PALET --- */
+  --renk-ana:   #0B4F8A;  /* 1 · Deniz mavisi: bağlantılar, vurgu çerçeveleri */
+  --renk-koyu:  #083A67;  /* 2 · Gece mavisi: üst bant, tablo başlığı, alt bilgi */
+  --renk-vurgu: #F2A900;  /* 3 · Pedal sarısı: ana düğme, "Dolu" etiketi */
+  --renk-metin: #14213D;  /* 4 · Koyu lacivert: gövde metni */
+  --renk-zemin: #F3F6FA;  /* 5 · Açık buz mavisi: kart ve bölüm zeminleri */
+  /* (Beyaz #FFF sayfa zemini olarak nötr kabul edilir, palet dışıdır.) */
+
+  /* --- 2 YAZI TİPİ --- */
+  --font-baslik: "Trebuchet MS", "Segoe UI", Tahoma, Verdana, sans-serif; /* başlıklar */
+  --font-metin:  system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* gövde */
+
+  /* --- Paletten türeyen yardımcı değişkenler (yeni renk eklemez) --- */
+  --ink: var(--renk-metin);
+  --muted: color-mix(in srgb, var(--renk-metin) 85%, white);
   --bg: #FFFFFF;
-  --paper: #F3F6FA;
-  --line: #B8C4D3;
+  --paper: var(--renk-zemin);
+  --line: color-mix(in srgb, var(--renk-metin) 50%, white);
 
-  --brand: #0B4F8A;
-  --brand-dark: #083A67;
-  --accent: #F2A900;
-  --accent-ink: #241A00;
+  --brand: var(--renk-ana);
+  --brand-dark: var(--renk-koyu);
+  --accent: var(--renk-vurgu);
+  --accent-ink: var(--renk-metin);
 
-  /* Müsait: mavi, düz çerçeve, ✔ simgesi */
-  --ok-bg: #DDF0FF;
-  --ok-ink: #00406B;
-  --ok-line: #0B4F8A;
+  /* Müsait: açık zemin, düz mavi çerçeve, ✔ simgesi */
+  --ok-bg: var(--renk-zemin);
+  --ok-ink: var(--renk-koyu);
+  --ok-line: var(--renk-ana);
 
-  /* Dolu: turuncu, kesik çerçeve, ✖ simgesi */
-  --no-bg: #FFE8D1;
-  --no-ink: #6B2A00;
-  --no-line: #A64400;
+  /* Dolu: sarı zemin, kesik koyu çerçeve, ✖ simgesi */
+  --no-bg: var(--renk-vurgu);
+  --no-ink: var(--renk-metin);
+  --no-line: var(--renk-metin);
 
   --radius: 14px;
 }
@@ -38,7 +55,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font: 1rem/1.65 var(--font-metin);
   color: var(--ink);
   background: var(--bg);
 }
@@ -46,7 +63,7 @@ body {
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
 .section { padding-top: 32px; padding-bottom: 32px; }
 
-h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
+h1, h2, h3 { font-family: var(--font-baslik); line-height: 1.25; margin: 0 0 .5em; }
 h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
 h2 { font-size: clamp(1.35rem, 3.5vw, 1.7rem); }
 h3 { font-size: 1.15rem; }
@@ -117,16 +134,14 @@ a:hover { color: var(--brand-dark); }
   font-weight: 700; text-decoration: none; text-align: center;
 }
 .btn-primary { background: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { background: #FFC12E; color: var(--accent-ink); }
+.btn-primary:hover { background: color-mix(in srgb, var(--renk-vurgu) 85%, white); color: var(--accent-ink); }
 .btn-ghost { background: #fff; color: var(--brand-dark); border-color: var(--brand-dark); }
 .btn-ghost:hover { background: var(--paper); color: var(--brand-dark); }
-/* ---------- Kartlar: CSS Grid ---------- */
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
+/* ---------- Kartlar ---------- */
+/* Kartlar: Flexbox + wrap; dar ekranda alt satıra geçer, yatay kaydırma çıkmaz */
+.grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.grid > * { flex: 1 1 240px; min-width: 0; }
 
 /* İçerik + yan sütun */
 .layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
