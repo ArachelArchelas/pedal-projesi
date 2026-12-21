@@ -1,0 +1,103 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İletişim | Bisikletçi Pedal</title>
+  <meta name="description" content="Bisikletçi Pedal ile iletişime geçin. Sorularınızı ve görüşlerinizi bize iletin.">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+  <main class="iletisim-container">
+
+    <section class="iletisim-baslik">
+      <span class="iletisim-ikon" aria-hidden="true">🚲</span>
+      <h1>Bizimle İletişime Geçin!</h1>
+      <p>
+        Bisiklet kiralama veya tamir hizmetlerimiz hakkında
+        merak ettiklerinizi bize yazabilirsiniz.
+      </p>
+    </section>
+
+    <div class="iletisim-kart">
+
+      <section class="iletisim-bilgi">
+        <h2>Size nasıl yardımcı olabiliriz?</h2>
+        <p>
+          Görüşleriniz ve sorularınız bizim için değerli.
+          Size yardımcı olmaktan mutluluk duyarız.
+        </p>
+
+        <ul>
+          <li>📍 Sahil yolu</li>
+          <li>🚲 Bisiklet kiralama</li>
+          <li>🔧 Bisiklet tamiri</li>
+        </ul>
+      </section>
+
+      <section class="form-alani">
+        <h2>Mesaj Gönder</h2>
+
+        <form id="iletisimForm">
+
+          <div class="form-grup">
+            <label for="ad">Ad Soyad</label>
+            <input
+              type="text"
+              id="ad"
+              name="ad"
+              placeholder="Adınızı ve soyadınızı yazın"
+              required
+              autocomplete="name">
+          </div>
+
+          <div class="form-grup">
+            <label for="email">E-posta Adresi</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="ornek@mail.com"
+              required
+              autocomplete="email">
+          </div>
+
+          <div class="form-grup">
+            <label for="konu">Mesaj Konusu</label>
+            <select id="konu" name="konu" required>
+              <option value="">Bir konu seçin</option>
+              <option value="kiralama">Bisiklet kiralama</option>
+              <option value="tamir">Bisiklet tamiri</option>
+              <option value="diger">Diğer</option>
+            </select>
+          </div>
+
+          <div class="form-grup">
+            <label for="mesaj">Mesajınız</label>
+            <textarea
+              id="mesaj"
+              name="mesaj"
+              rows="5"
+              placeholder="Mesajınızı buraya yazın..."
+              required></textarea>
+          </div>
+
+          <button type="submit" class="gonder-btn">
+            ✉ Mesajı Gönder
+          </button>
+
+          <p id="formSonuc" class="form-sonuc"
+             role="status" aria-live="polite"></p>
+
+        </form>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

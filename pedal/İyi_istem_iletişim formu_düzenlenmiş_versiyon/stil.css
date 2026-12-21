@@ -1,0 +1,181 @@
+
+/* Bisikletçi Pedal - İletişim Formu
+   İyi istem sonrası düzenlenmiş CSS
+   Ana tasarım: Mavi, beyaz ve turuncu
+   Küçük dekoratif detaylar: Turuncu ayıcıklar 🧸
+*/
+
+/* ---------- Ana iletişim kartı ---------- */
+
+.iletisim-kart {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+  align-items: stretch;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(20, 33, 61, 0.07);
+}
+
+/* ---------- Sol bilgi alanı ---------- */
+
+.iletisim-bilgi {
+  padding: 32px;
+  background: var(--paper);
+  border-right: 4px solid var(--accent);
+}
+
+.iletisim-bilgi h2,
+.iletisim-form-alani h2 {
+  color: var(--brand-dark);
+  margin-bottom: 16px;
+}
+
+.iletisim-bilgi p {
+  color: var(--muted);
+}
+
+.ayicik-notu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0;
+  padding: 14px;
+  background: #FFF3D6;
+  border: 2px dashed var(--accent);
+  border-radius: 14px;
+}
+
+.ayicik-notu span {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.ayicik-notu p {
+  margin: 0;
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* ---------- Form alanı ---------- */
+
+.iletisim-form-alani {
+  padding: 32px;
+  min-width: 0;
+}
+
+.form-grup {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.form-grup label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.form-grup input,
+.form-grup select,
+.form-grup textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.form-grup textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form-grup input::placeholder,
+.form-grup textarea::placeholder {
+  color: #596579;
+  opacity: 1;
+}
+
+/* Form elemanlarının klavye odağı */
+
+.form-grup input:focus-visible,
+.form-grup select:focus-visible,
+.form-grup textarea:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+  border-color: var(--brand);
+}
+
+/* ---------- Gönder butonu ---------- */
+
+.gonder-btn {
+  cursor: pointer;
+  font: inherit;
+  border: 2px solid var(--accent-ink);
+}
+
+.gonder-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(20, 33, 61, 0.12);
+}
+
+/* ---------- Form bilgilendirmesi ---------- */
+
+.form-aciklama {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.form-durum {
+  min-height: 28px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--brand);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+}
+
+/* ---------- Küçük dekoratif ayıcık detayı ---------- */
+
+.page-head h1 span {
+  display: inline-block;
+  font-size: 0.85em;
+  transform: rotate(8deg);
+}
+
+/* ---------- Mobil uyumluluk ---------- */
+
+@media (max-width: 720px) {
+  .iletisim-kart {
+    grid-template-columns: 1fr;
+  }
+
+  .iletisim-bilgi {
+    border-right: 0;
+    border-bottom: 4px solid var(--accent);
+    padding: 24px;
+  }
+
+  .iletisim-form-alani {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .iletisim-bilgi,
+  .iletisim-form-alani {
+    padding: 18px;
+  }
+
+  .gonder-btn {
+    width: 100%;
+  }
+}
