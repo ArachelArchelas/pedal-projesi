@@ -1,0 +1,182 @@
+
+/* Bisikletçi Pedal - İletişim Sayfası */
+
+:root {
+  --ink: #14213D;
+  --muted: #3E4C63;
+  --brand: #0B4F8A;
+  --brand-dark: #083A67;
+  --accent: #F2A900;
+  --paper: #F3F6FA;
+  --line: #B8C4D3;
+  --pink: #FCE4EC;
+  --pink-ink: #71364C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.iletisim-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+
+.iletisim-baslik {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.iletisim-ikon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  background: var(--pink);
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+.iletisim-baslik h1 {
+  color: var(--brand-dark);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 12px 0;
+}
+
+.iletisim-baslik p {
+  color: var(--muted);
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.iletisim-kart {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  background: white;
+  padding: 28px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+}
+
+.iletisim-bilgi {
+  flex: 1 1 220px;
+  background: var(--brand-dark);
+  color: white;
+  padding: 24px;
+  border-radius: 14px;
+}
+
+.iletisim-bilgi p {
+  color: white;
+}
+
+.iletisim-bilgi ul {
+  padding-left: 20px;
+  margin-top: 24px;
+}
+
+.iletisim-bilgi li {
+  margin-bottom: 12px;
+}
+
+.form-alani {
+  flex: 2 1 320px;
+  min-width: 0;
+}
+
+.form-alani h2 {
+  color: var(--brand-dark);
+  margin-top: 0;
+}
+
+.form-grup {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-grup label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form-grup input,
+.form-grup select,
+.form-grup textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+}
+
+.form-grup input:focus,
+.form-grup select:focus,
+.form-grup textarea:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--brand);
+}
+
+.form-grup textarea {
+  resize: vertical;
+}
+
+.gonder-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  background: var(--accent);
+  color: #241A00;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gonder-btn:hover {
+  background: #FFC12E;
+}
+
+.gonder-btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.form-sonuc {
+  color: var(--brand-dark);
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .iletisim-container {
+    padding: 24px 12px;
+  }
+
+  .iletisim-kart {
+    padding: 16px;
+  }
+
+  .iletisim-bilgi {
+    flex-basis: 100%;
+  }
+
+  .form-alani {
+    flex-basis: 100%;
+  }
+}

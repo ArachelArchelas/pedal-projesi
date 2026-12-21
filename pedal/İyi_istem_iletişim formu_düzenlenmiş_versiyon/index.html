@@ -1,0 +1,152 @@
+```html
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İletişim · Bisikletçi Pedal</title>
+  <meta name="description" content="Bisikletçi Pedal ile iletişime geçin. Sorularınızı ve önerilerinizi bize iletin.">
+  <link rel="stylesheet" href="../ortak/stil.css">
+  <link rel="stylesheet" href="stil.css">
+</head>
+
+<body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+
+  <!-- ÜST MENÜ -->
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="../index.html">
+        <span aria-hidden="true">🚲</span> Bisikletçi Pedal
+      </a>
+
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="../index.html">Ana sayfa</a></li>
+          <li><a href="../kiralama.html">Kiralama</a></li>
+          <li><a href="../tamir.html">Tamir</a></li>
+          <li><a href="../hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="../iletisim.html" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+
+    <!-- SAYFA BAŞLIĞI -->
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Bizimle iletişime geçin <span aria-hidden="true">🧸</span></h1>
+        <p class="lead">
+          Sorularınız, önerileriniz veya bisikletlerimizle ilgili merak ettikleriniz için bize yazabilirsiniz.
+        </p>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM FORMU -->
+    <section class="wrap section" aria-labelledby="iletisim-baslik">
+
+      <div class="iletisim-kart">
+
+        <div class="iletisim-bilgi">
+          <h2 id="iletisim-baslik">Size nasıl yardımcı olabiliriz?</h2>
+
+          <p>
+            Bisiklet kiralama, tamir hizmetleri veya diğer sorularınız için
+            aşağıdaki formu doldurabilirsiniz.
+          </p>
+
+          <div class="ayicik-notu">
+            <span aria-hidden="true">🧸</span>
+            <p>Pedal ekibi mesajınızı bekliyor!</p>
+          </div>
+
+          <p class="small">
+            Bu sayfa ders projesi kapsamında hazırlanmış bir demo iletişim formudur.
+          </p>
+        </div>
+
+        <div class="iletisim-form-alani">
+          <h2>Mesajınızı bırakın</h2>
+
+          <form id="iletisim-formu">
+
+            <div class="form-grup">
+              <label for="ad">Adınız ve soyadınız</label>
+              <input
+                type="text"
+                id="ad"
+                name="ad"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="80"
+                placeholder="Adınızı yazın">
+            </div>
+
+            <div class="form-grup">
+              <label for="eposta">E-posta adresiniz</label>
+              <input
+                type="email"
+                id="eposta"
+                name="eposta"
+                autocomplete="email"
+                required
+                maxlength="120"
+                placeholder="ornek@mail.com">
+            </div>
+
+            <div class="form-grup">
+              <label for="konu">Mesaj konusu</label>
+              <select id="konu" name="konu" required>
+                <option value="">Bir konu seçin</option>
+                <option value="kiralama">Bisiklet kiralama</option>
+                <option value="tamir">Tamir hizmetleri</option>
+                <option value="oneri">Öneri</option>
+                <option value="diger">Diğer</option>
+              </select>
+            </div>
+
+            <div class="form-grup">
+              <label for="mesaj">Mesajınız</label>
+              <textarea
+                id="mesaj"
+                name="mesaj"
+                rows="6"
+                required
+                minlength="10"
+                maxlength="1000"
+                placeholder="Mesajınızı buraya yazın..."></textarea>
+            </div>
+
+            <button class="btn btn-primary gonder-btn" type="submit">
+              Mesajı kontrol et <span aria-hidden="true">🧸</span>
+            </button>
+
+            <p class="form-aciklama">
+              Bu demo form mesajınızı gerçek bir e-posta olarak göndermez.
+            </p>
+
+            <p id="form-durum" class="form-durum" role="status" aria-live="polite"></p>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Bisikletçi Pedal</strong> · Sahil yolu · Bisiklet tamiri ve kiralama</p>
+      <p class="small">© 2026 Bisikletçi Pedal · Ders projesi</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
